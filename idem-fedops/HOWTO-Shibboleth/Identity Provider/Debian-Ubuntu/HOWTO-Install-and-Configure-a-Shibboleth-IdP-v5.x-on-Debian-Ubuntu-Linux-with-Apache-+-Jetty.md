@@ -45,9 +45,10 @@
 29. [Appendix C: Connect an SP with the IdP](#appendix-c-connect-an-sp-with-the-idp)
 30. [Appendix D: Javascript Engine](#appendix-d-javascript-engine)
 31. [Appendix E: Enable F-Ticks logging](#appendix-e-enable-f-ticks-logging)
-32. [Utilities](#utilities)
-33. [Useful Documentation](#useful-documentation)
-34. [Authors](#authors)
+32. [Appendix F: Upgrade in place](#appendix-f-upgrade-in-place)
+33. [Utilities](#utilities)
+34. [Useful Documentation](#useful-documentation)
+35. [Authors](#authors)
 
 ## Requirements
 
@@ -2123,6 +2124,45 @@ Follow these steps **IF** you have to use `ScriptedAttributeDefinition` in the a
 Configure the IdP to send F-Ticks log to the IDEM GARR Federation:
 
 https://conf.idem.garr.it/en/fticks/#shibboleth-identity-provider-configuration
+
+
+## Appendix F: Upgrade in place
+
+Test done from Shibboleth IdP 5.1.6 to 5.2.3
+
+01. Take a snapshot of the entire system before start.
+
+02. Become `root`:
+
+    `sudo su -`
+
+03. Move into Shibboleth IdP `bin` directory:
+
+    `cd /opt/shibboleth-idp/bin`
+
+04. Discover if your IdP can be updated with:
+
+    `./update.sh`
+
+05. Download the new version of Shibboleth IdP:
+
+    `./update -d /usr/local/src`
+
+06. Update your IdP in place:
+
+    ```bash
+    cd /usr/local/src
+
+    tar zxf shibboleth-identity-provider-5.2.3.tar.gz
+
+    cd shibboleth-identity-provider-5.2.3/bin
+
+    bash install.sh --hostName <IDP_FQDN>
+    ```
+
+07. Check all `<file>.idpnew-523` againts yours.
+
+08. Try to perform a login on <https://sp-demo.idem.garr.it>.
 
 ## Utilities
 
